@@ -7,15 +7,25 @@
 
 \documentclass[a4paper,10pt]{article}
 
+\usepackage[T1]{fontenc}
 \usepackage[a4paper,top=10mm,bottom=10mm,left=10mm,right=10mm]{geometry}
 \usepackage{titlesec}
-\usepackage[usenames,dvipsnames]{color}
+\usepackage[usenames,dvipsnames]{xcolor}
+\definecolor{subtlelink}{HTML}{333333}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=subtlelink,urlcolor=subtlelink]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \input{glyphtounicode}
+
+% Embedded automatically on every PDF build.
+\hypersetup{
+  pdftitle={Leon Meka - Senior Software Engineer Resume},
+  pdfauthor={Leon Meka},
+  pdfsubject={Senior Software Engineer},
+  pdfkeywords={Software Engineer, TypeScript, Node.js, NestJS, React, Electron, Tauri, PostgreSQL, Redis, AWS, Docker, Terraform}
+}
 
 \pagestyle{fancy}
 \fancyhf{} % Clear all header and footer fields
@@ -25,17 +35,31 @@
 \setlength{\footskip}{6pt}
 
 \urlstyle{same}
+\newsavebox{\dottedbox}
+\newcommand{\dottedul}[1]{%
+  \sbox{\dottedbox}{#1}%
+  \usebox{\dottedbox}%
+  \smash{%
+    \kern-\wd\dottedbox
+    \raisebox{-3pt}{%
+      \color{subtlelink}%
+      {\scriptsize\leaders\hbox to 2pt{\hss.\hss}\hskip\dimexpr\wd\dottedbox+1pt\relax}%
+    }%
+  }%
+}
+\let\oldhref\href
+\renewcommand{\href}[2]{\oldhref{#1}{\dottedul{#2}}}
 
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-\linespread{1.015}
+\linespread{1.022}
 
 % Sections formatting
 \titleformat{\section}{
   \scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule]
-\titlespacing*{\section}{0pt}{7.5pt}{4.5pt}
+\titlespacing*{\section}{0pt}{9pt}{4.75pt}
 
 % Ensure that generated PDF is machine readable/ATS parsable
 \pdfgentounicode=1
@@ -78,9 +102,9 @@
 
 \renewcommand{\labelitemii}{$\circ$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=3.5pt,parsep=0pt,partopsep=0pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,itemsep=4.5pt,topsep=3.75pt,parsep=0pt,partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1.1pt,topsep=3.25pt,parsep=0pt,partopsep=0pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1.6pt,topsep=3.6pt,parsep=0pt,partopsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0.25pt}}
 
 %-------------------------------------------
@@ -90,43 +114,58 @@
 \begin{document}
 
 %----------HEADING-----------------
-\begin{tabular*}{\linewidth}[t]{@{}l@{\extracolsep{\fill}}l@{\extracolsep{\fill}}r@{}}
-  \multicolumn{2}{@{}l}{\textbf{\Large Leon Meka}} & {\small Email: \href{mailto:leon@meka.sh}{leon@meka.sh}} \\
-  {\small Github: \href{https://github.com/leonmeka}{github.com/leonmeka}} & {\small Linkedin: \href{https://www.linkedin.com/in/leon-meka}{linkedin.com/in/leon-meka}} & {\small Mobile: \href{tel:+4368110254672}{+43 681 10254672}}
-\end{tabular*}
+\noindent
+\begin{minipage}[t]{0.55\linewidth}
+  \vspace{0pt}
+  \textbf{\Large Leon Meka}\\[1pt]
+  {\small Github: \href{https://github.com/leonmeka}{github.com/leonmeka}}\\[-1pt]
+  {\small Linkedin: \href{https://www.linkedin.com/in/leon-meka}{linkedin.com/in/leon-meka}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+  \vspace{0pt}
+  \raggedleft
+  {\small Vienna, Austria \textbar{} EU work authorization}\\[1pt]
+  {\small Email: \href{mailto:leon@meka.sh}{leon@meka.sh}}\\[-1pt]
+  {\small Mobile: \href{tel:+4368110254672}{+43 681 10254672}}
+\end{minipage}\par\vspace{-6pt}
 
 %-----------SUMMARY-----------------
 \section{Summary}
-{\small \textbf{Senior software engineer} with \textbf{8+ years of experience} building \textbf{production cross-platform software}. Previously \textbf{led engineering at Trepa}, a fast-paced precision-prediction market on the Solana blockchain. Proficient in TypeScript, Rust, React, NestJS, PostgreSQL, Redis, AWS, Docker, and Terraform.}
+{\small \textbf{Senior software engineer} with \textbf{8+ years} building \textbf{production cross-platform systems}. Previously \textbf{led engineering at Trepa}, owning architecture and delivery across backend services, data systems, user-facing products, and developer tooling.\\[-1pt]
+\textbf{Core technologies:} TypeScript, Node.js/NestJS, React, Electron, Tauri, PostgreSQL, Redis, AWS, Docker, Terraform.}
 
 %-----------EXPERIENCE-----------------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {\href{https://trepa.io/}{Trepa Inc.}\enspace\textnormal{\small(\href{https://trepa.io/}{trepa.io})}}{Delaware, United States (Remote)}
-      {Co-Founder \& CTO}{Jan 2025 -- Aug 2026}
+      {\href{https://trepa.io/}{Trepa Inc.}}{Delaware, United States (Remote)}
+      {Co-Founder \& CTO (part-time through Dec 2025)}{Jan 2025 -- Aug 2026}
       \resumeItemListStart
         \resumeItem{Engineering, Product \& Scale}
-          {Led two developers building a prediction market with 5K+ pools, 85K+ predictions, approx. \$87K in notional volume, and 240K+ transactions; deployed Rust/Anchor Solana programs to mainnet; architected a NestJS API with PostgreSQL and WebSockets, plus a Redis-based queue/worker pattern for async jobs; shipped a React mobile web app and real-time charting engine with TypeScript, Tailwind CSS, TanStack Query, and Zustand.}
+          {Led two developers building a prediction market with 5K+ pools, 85K+ predictions, 240K+ transactions, and approx. \$87K in trading volume; deployed Rust/Anchor programs to Solana mainnet; shipped a React/TypeScript mobile web app with Vite, TanStack Query, Zustand, Tailwind CSS, and a real-time charting engine.}
+        \resumeItem{Backend \& Data Architecture}
+          {Architected a five-service NestJS backend spanning REST APIs, Solana event indexing, identity exchange, Redis/BullMQ workers, and an RPC proxy; designed PostgreSQL read models with composite/GIN indexes and materialized leaderboard views; made ingestion retry-safe and resilient to out-of-order events through event-log deduplication, transactional updates, and revision guards that prevented duplicate or stale state writes.}
         \resumeItem{\href{https://docs.trepa.io/developers/introduction}{Developer SDK \& Automation}}
           {Built \href{https://github.com/TrepaOrg/trepa-sdk}{@trepa/sdk} from scratch, a typed TypeScript client for authentication, market queries, and automated prediction strategies; used by community developers to deploy prediction agents and bots.}
         \resumeItem{\href{https://blog.colosseum.com/introducing-colosseum-accelerator-cohort-3/}{Funding, Accelerator \& Recognition}}
-          {Raised \$420K pre-seed led by \href{https://colosseum.com/companies/trepa}{Colosseum}; chosen as 1 of 10 startups from 1.5K candidates for its San Francisco accelerator; won \$163.5K across the \href{https://blog.trepa.io/p/mainnet-coming-soon}{Bybit X DMCC Web3 Unleashed Hackathon} (2nd place, \$48.5K), \href{https://superteam.fun/earn/listing/mobius-acm/}{Sonic Mobius ACM} (\$80K), \href{https://superteam.fun/earn/listing/must-apply-seoulana-hackathon-2025-grand-prize}{Seoulana Grand Prize} + \href{https://earn.superteam.fun/listing/seoulana-hackathon-2025-ncn-track-jito-and-fragmetric/}{NCN Track} (\$10K), and \href{https://blog.colosseum.com/announcing-the-winners-of-the-solana-breakout-hackathon/}{Colosseum Breakout Consumer} (\$25K).}
+          {Raised \$420K pre-seed led by \href{https://colosseum.com/companies/trepa}{Colosseum}; selected 1 of 10 from 1.5K candidates for its San Francisco accelerator; won \$163.5K across \href{https://blog.trepa.io/p/mainnet-coming-soon}{Bybit X DMCC Web3 Unleashed} (2nd, \$48.5K), \href{https://superteam.fun/earn/listing/mobius-acm/}{Sonic Mobius} (\$80K), \href{https://superteam.fun/earn/listing/must-apply-seoulana-hackathon-2025-grand-prize}{Seoulana} (\$10K), and \href{https://blog.colosseum.com/announcing-the-winners-of-the-solana-breakout-hackathon/}{Colosseum Breakout} (\$25K).}
       \resumeItemListEnd
 
     \resumeSubheading
-      {\href{https://www.viable.at/}{Viable GmbH}\enspace\textnormal{\small(\href{https://www.viable.at/}{viable.at})}}{Vienna, Austria}
+      {\href{https://www.viable.at/}{Viable GmbH}}{Vienna, Austria}
       {Software Engineer}{Jul 2022 -- Dec 2025}
       \resumeItemListStart
-        \resumeItem{Cross-Platform Product Engineering}
-          {Owned feature delivery within large-scale client platforms and independently architected and developed full-stack applications end to end; built NestJS APIs, Angular/React web interfaces, Flutter and Capacitor iOS/Android apps, and Electron desktop clients.}
-        \resumeItem{Data, Quality \& Delivery}
-          {Applied advanced PostgreSQL modeling in the banking context: architected large-scale schemas, encoded business rules with relational and integrity constraints, and improved query performance through targeted indexes; added Jest tests, Dockerized services, provisioned AWS via Terraform, automated Github Actions pipelines; led internal knowledge sharing on AI-assisted development best practices.}
+        \resumeItem{Banking Systems}
+          {Built internal loan-origination and servicing platforms for two Vienna banks, covering customer onboarding, documents, collateral, approvals, offers, repayment schedules, and ongoing loan management.}
+        \resumeItem{Data \& Integrations}
+          {Architected large-scale PostgreSQL schemas for complex banking workflows, enforcing business rules through normalized relations and integrity constraints and improving query performance with targeted indexes; integrated NestJS APIs with external core-banking systems and implemented JWT claim-based authorization with third-party OAuth.}
+        \resumeItem{Cross-Platform Delivery}
+          {Built a Flutter resident-services app used by 75K+ people as part of a three-person engineering team; owned features across Angular/React web, Capacitor iOS/Android, and Electron desktop products; shipped biweekly to AWS via Docker, Terraform, and Github Actions.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {\href{https://www.bosch.at/}{Bosch \"Osterreich}\enspace\textnormal{\small(\href{https://www.bosch.at/}{bosch.at})}}{Vienna, Austria}
+      {\href{https://www.bosch.at/}{Bosch \"Osterreich}}{Vienna, Austria}
       {Software Engineer in Test}{May 2021 -- Jun 2022}
       \resumeItemListStart
         \resumeItem{Test Architecture}
@@ -136,13 +175,13 @@
       \resumeItemListEnd
 
     \resumeSubheading
-      {\href{https://www.audi.com/}{Audi AG}\enspace\textnormal{\small(\href{https://www.audi.com/}{audi.com})}}{Ingolstadt, Germany}
+      {\href{https://www.audi.com/}{Audi AG}}{Ingolstadt, Germany}
       {Software Engineer Intern}{Sep 2017 -- Sep 2020}
       \resumeItemListStart
         \resumeItem{VR Engineering}
           {Built room-scale VR training apps in Unity/C\# for HTC Vive Pro using SteamVR/OpenVR; implemented controller tracking and movement, physics/collision, spatial audio, 3D UI, and shaders; packaged 3D content with Unity AssetBundles.}
         \resumeItem{Platform \& Delivery}
-          {Created reusable Unity modules for controller input, pointing/selection, scene loading, and training content; automated builds, deployment, and content updates for \href{https://www.volkswagen-group.com/en}{Volkswagen Group} training teams; contributed to the \href{https://www.ansa.it/canale_motori/notizie/industria/2021/01/21/audi-spaces-nascono-ambienti-virtuali-3d-per-smartworking_60ba5bbe-0fb9-426f-8b8f-eef7b5552fe1.html}{``Audi Spaces''} virtual learning environment.}
+          {Created reusable Unity modules for controller input, pointing/selection, scene loading, and training content; automated builds, deployment, and content updates for \href{https://www.volkswagen-group.com/en}{Volkswagen Group} training teams; contributed to the \href{https://magazine.audi.com.au/article/the-virtual-office}{``Audi Spaces''} virtual learning environment.}
         \resumeItem{Research \& UX}
           {Designed and implemented a VR training platform and evaluated it through iterative prototypes, usability studies, and quantitative analysis for a bachelor's thesis.}
       \resumeItemListEnd
@@ -166,15 +205,11 @@
   \section{Projects}
   \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt]
     \resumeSubItem{\href{https://github.com/leonmeka/atlas}{leonmeka/atlas}}
-      {Solana indexer that turns on-chain activity into PostgreSQL tables; discovers program schemas from Anchor IDLs, ingests live/history through Helius, and replays events consistently with TypeScript, Docker Compose, and Vitest.}
+      {Solana event indexer for PostgreSQL; TypeScript, Anchor IDLs, Helius, Docker, Vitest.}
     \resumeSubItem{\href{https://github.com/leonmeka/arcadia}{leonmeka/arcadia}}
-      {Runtime for long-lived AI agents with isolated Docker workspaces and persistent private/shared memory; injects credentials at run time and connects TypeScript agents to OpenCode and OpenRouter.}
-    \resumeSubItem{\href{https://github.com/leonmeka/func}{leonmeka/func}}
-      {React/TypeScript library that plots functions and SVG primitives with pan/zoom and requestAnimationFrame animation, built with Vite and Tailwind CSS.}
+      {Runtime for persistent TypeScript AI agents with isolated Docker workspaces and OpenCode/OpenRouter.}
     \resumeSubItem{\href{https://github.com/react-scad/react-scad}{react-scad/react-scad}}
-      {Open Source React renderer for OpenSCAD; converts JSX into 2D/3D primitives, Boolean geometry, transforms, and serialized SCAD through a custom TypeScript renderer and CLI.}
-    \resumeSubItem{\href{https://github.com/leonmeka/sortql-cli}{leonmeka/sortql-cli}}
-      {SQL-like CLI for sorting, archiving, and converting media; TypeScript, Sharp/FFmpeg, Jest, and esbuild.}
+      {React renderer and CLI for generating OpenSCAD geometry from JSX; TypeScript.}
   \end{itemize}
 
 
