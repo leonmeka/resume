@@ -1,5 +1,8 @@
-# Archieve
-Archieve/
+# macOS
+.DS_Store
+
+# Local archives
+Archive/
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
@@ -14,6 +17,8 @@ Archieve/
 *.cb
 *.cb2
 .*.lb
+*.fdb_latexmk
+*.synctex.gz
 
-# github action result
+# GitHub Actions scratch output
 semicolon_delimited_script
