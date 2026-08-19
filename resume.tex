@@ -56,8 +56,10 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{0pt}\item
-    \textbf{#1}\hfill #2 \\
-    \textit{\small #3}\hfill\textit{\small #4}\vspace{0pt}
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \textbf{#1} & #2 \\[-1.5pt]
+      \textit{\small #3} & \textit{\small #4}
+    \end{tabular*}\vspace{-1.5pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
